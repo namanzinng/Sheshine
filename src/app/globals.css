@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
+/* ============================================================
+   SHE SHINE — Design System
+   Style: Liquid Glass · Brand: Deep Plum / Royal Purple / Lavender
+   Accents: Rose Gold / Warm Gold
+   ============================================================ */
+
+@theme {
+  /* Brand */
+  --color-plum: #5b2c6f;
+  --color-plum-700: #4a2358;
+  --color-plum-900: #361940;
+  --color-purple: #7d3c98;
+  --color-purple-400: #9b59b6;
+  --color-lavender: #d7bde2;
+  --color-lavender-soft: #efe4f5;
+
+  /* Accents */
+  --color-rose: #e8b4a0;
+  --color-rose-deep: #d99a82;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e8d59a;
+
+  /* Neutrals / semantic */
+  --color-surface: #f8f6fa;
+  --color-surface-2: #f1ecf6;
+  --color-ink: #2c2c2c;
+  --color-ink-soft: #5c5566;
+  --color-line: #e4d9ec;
+  --color-success: #2f9e6f;
+  --color-warning: #d4870f;
+  --color-danger: #dc2626;
+
+  /* Fonts (wired in layout.tsx) */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(91, 44, 111, 0.06);
+  --shadow-md: 0 8px 24px -8px rgba(91, 44, 111, 0.16);
+  --shadow-lg: 0 24px 48px -16px rgba(91, 44, 111, 0.22);
+  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 20px 50px -20px rgba(125, 60, 152, 0.45);
+
+  /* Animation */
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-surface);
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-lavender);
+  color: var(--color-plum-900);
+}
+
+/* Brand scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-lavender);
+  border-radius: 999px;
+  border: 2px solid var(--color-surface);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-purple-400);
+}
+
+/* ----------------------------------------------------------
+   Ambient brand background (aurora mesh)
+   ---------------------------------------------------------- */
+.bg-aurora {
+  position: relative;
+  background:
+    radial-gradient(40rem 40rem at 12% -8%, rgba(125, 60, 152, 0.22), transparent 60%),
+    radial-gradient(36rem 36rem at 92% 4%, rgba(232, 180, 160, 0.28), transparent 58%),
+    radial-gradient(44rem 44rem at 70% 110%, rgba(215, 189, 226, 0.45), transparent 60%),
+    var(--color-surface);
+}
+.bg-aurora-dark {
+  background:
+    radial-gradient(50rem 50rem at 10% -10%, rgba(155, 89, 182, 0.4), transparent 55%),
+    radial-gradient(40rem 40rem at 100% 0%, rgba(212, 175, 55, 0.18), transparent 55%),
+    radial-gradient(45rem 45rem at 50% 120%, rgba(91, 44, 111, 0.55), transparent 60%),
+    #2b1535;
+}
+
+/* ----------------------------------------------------------
+   Glassmorphism utilities (Liquid Glass)
+   ---------------------------------------------------------- */
+@utility glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-md);
+}
+@utility glass-strong {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-lg);
+}
+@utility glass-dark {
+  background: rgba(54, 25, 64, 0.45);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-lg);
+}
+@utility glass-line {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ----------------------------------------------------------
+   Gradient helpers
+   ---------------------------------------------------------- */
+@utility gradient-brand {
+  background-image: linear-gradient(135deg, #7d3c98 0%, #5b2c6f 100%);
+}
+@utility gradient-brand-soft {
+  background-image: linear-gradient(135deg, #9b59b6 0%, #5b2c6f 60%, #4a2358 100%);
+}
+@utility gradient-gold {
+  background-image: linear-gradient(135deg, #e8d59a 0%, #d4af37 100%);
+}
+@utility gradient-rose {
+  background-image: linear-gradient(135deg, #e8b4a0 0%, #d99a82 100%);
+}
+@utility text-gradient {
+  background-image: linear-gradient(120deg, #7d3c98 0%, #5b2c6f 50%, #d99a82 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-gold {
+  background-image: linear-gradient(120deg, #d4af37 0%, #e8d59a 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated conic ring for celebration / progress accents */
+@utility ring-shine {
+  background:
+    conic-gradient(from 180deg, #d4af37, #e8b4a0, #9b59b6, #7d3c98, #d4af37);
+}
+
+/* ----------------------------------------------------------
+   Motion keyframes
+   ---------------------------------------------------------- */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-22px) translateX(10px); }
+}
+@keyframes float-slower {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(18px) translateX(-14px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(125, 60, 152, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(125, 60, 152, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(125, 60, 152, 0); }
+}
+
+.animate-float-slow { animation: float-slow 9s var(--ease-fluid) infinite; }
+.animate-float-slower { animation: float-slower 11s var(--ease-fluid) infinite; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.2s var(--ease-fluid) infinite; }
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(215, 189, 226, 0) 0%,
+    rgba(215, 189, 226, 0.55) 50%,
+    rgba(215, 189, 226, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Premium focus ring (a11y) */
+@utility focus-brand {
+  outline: none;
+}
+.focus-brand:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(125, 60, 152, 0.35);
+}
+
+/* Grid texture for hero/empty states */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(125, 60, 152, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 60, 152, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 40%, black, transparent);
+  mask-image: radial-gradient(60% 60% at 50% 40%, black, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
